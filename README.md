@@ -1,76 +1,73 @@
-# 🐍 Pythons and Ladders
+<h1 align="center">🐍 Pythons &amp; Ladders</h1>
 
-Race to square 100 in a Python terminal game. Share a keyboard with a friend or watch up to four players race automatically. Five surprise squares can change who rolls next or send your opponents backwards.
+<p align="center">
+  Race to 100 with friends or take on the computer.<br>
+  One lucky roll can send you up a ladder or give you another turn.
+</p>
 
-## Quick start
+<p align="center">
+  <a href="https://yx114.github.io/pythons-and-ladders/"><strong>🎲 Play in your browser</strong></a>
+  &nbsp; · &nbsp; <a href="#how-to-play">How to play</a>
+  &nbsp; · &nbsp; <a href="#run-locally">Run locally</a>
+</p>
 
-You'll need **Python 3.10 or newer**. The game uses only the Python standard library.
-
-1. Clone this repository or download and extract the ZIP.
-2. Open a terminal in the folder containing `game.py`.
-3. Run the command for your system.
-
-**macOS or Linux**
-
-```bash
-python3 game.py
-```
-
-**Windows**
-
-```powershell
-py game.py
-```
+<p align="center">
+  <a href="https://yx114.github.io/pythons-and-ladders/">
+    <img src="assets/board.png" width="416" alt="Play Pythons and Ladders on a 100-square board with five pythons, five ladders and five surprise stars">
+  </a>
+</p>
 
 ## How to play
 
-Choose **2** to play with a friend. Red starts. When your colour appears, type `roll` and press Enter, then pass the keyboard to whoever the next prompt names. Type `quit` at any prompt during a turn to end the game.
+Red starts. Click **Roll dice** or press **Space**. Follow the numbered squares and land **exactly on 100** to win. If you overshoot, you stay put and pass the turn.
 
-| Players | Mode | Colours |
+Choose **New game** to switch modes.
+
+| Browser mode | Players | How it works |
 | --- | --- | --- |
-| 1 | Automatic solo run | Red |
-| 2 | Two players, one keyboard | Red, Blue |
-| 3 | Automatic race | Red, Blue, Green |
-| 4 | Automatic race | Red, Blue, Green, White |
+| Pass & play | 2–4 | Take turns on one screen. |
+| You vs computer | 2–4 | You play Red. The computer rolls for everyone else. |
+| Watch a race | 1–4 | Watch the game play itself. Pause and resume whenever you like. |
 
-### Example round
+### Watch your step
 
-```text
-Pythons and Ladders
-Choose 2 to play together, or 1, 3 or 4 to watch a simulation.
-Players [1-4] > 2
-First to exactly 100 wins.
-Red 0  |  Blue 0
-Red [roll/quit] > roll
-Red rolled 5 and moved from 0 to 5.
-Surprise 0! Red rolls again.
-Red 5  |  Blue 0
-Red [roll/quit] > roll
-Red rolled 3 and moved from 5 to 8.
-Ladder! Climb up to 43.
-Red 43  |  Blue 0
-Blue [roll/quit] > quit
-Game ended.
-```
+Climb from a ladder’s base or slide down from a python’s head. Tap a square to see where it leads. The game checks your final square for a star after each climb or slide.
 
-## Rules
+Stars on **5, 12, 33, 58 and 89** trigger a special die.
 
-Everyone starts at 0. Roll a six-sided die and land **exactly on 100** to win. If you overshoot, stay where you are and pass the turn.
-
-Land on a snake's head to slide down or a ladder's base to climb up. The game checks your final square for a surprise after the slide or climb.
-
-### Surprise squares
-
-Land on **5, 12, 33, 58 or 89** and the game rolls a special die automatically.
-
-| Special roll | Effect |
+| Roll | Effect |
 | --- | --- |
 | 0 | Roll again from your new square. |
 | 1 | Skip the next player. In a two-player game, you roll again. |
 | 2 | Every other player moves back five squares, stopping at 0. |
 
-A backwards penalty never triggers another snake, ladder or surprise.
+Moving backwards as a penalty never triggers another tile.
 
-## Run the tests
+## Run locally
 
-From the same folder, run `python3 -m unittest -v` on macOS or Linux, or `py -m unittest -v` on Windows. The tests use fixed dice rolls to check movement, turn order, special squares, winning and keyboard controls.
+The browser game and the Python terminal game share the same board and rules. They run independently.
+
+### Browser
+
+Open `index.html` directly in your browser. The HTML, CSS, JavaScript and board graphics are all in that file.
+
+For live updates while editing, use Node.js and npm from the project folder.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+### Python terminal
+
+Use Python 3.10 or later. No third-party Python packages are required.
+
+```sh
+python3 game.py
+```
+
+Enter `2` to share a keyboard with a friend. Type `roll` to move or `quit` to stop. Choose `1`, `3` or `4` for an automatic race.
+
+Run the Python tests with `python3 -m unittest -v`. On Windows, use `py` in place of `python3`.
