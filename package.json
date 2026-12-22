@@ -1,0 +1,25 @@
+{
+  "name": "pythons-and-ladders",
+  "version": "1.0.0",
+  "description": "Race to square 100 in a Python terminal game. Share a keyboard with a friend or watch up to four players race automatically. Five surprise squares can change who rolls next or send your opponents backwards.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yx114/pythons-and-ladders.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/yx114/pythons-and-ladders/issues"
+  },
+  "homepage": "https://github.com/yx114/pythons-and-ladders#readme",
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}
