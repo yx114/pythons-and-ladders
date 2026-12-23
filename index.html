@@ -92,6 +92,55 @@ aside{gap:11px;padding:0}.card{padding:12px;border-radius:18px;box-shadow:0 3px 
 @media(max-width:390px){.logo{width:33px}.actions .round,.actions .outline{width:32px;min-height:32px}.panel{grid-template-columns:48px 1fr 103px;gap:4px}#die{width:42px}.badge,.score small{display:none}.panel .primary{font-size:15px}.score b span{font-size:9px}header{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style>
+#online{background:#17654f;color:white;border:1.7px solid var(--ink);box-shadow:0 2px var(--ink);font-size:14px}
+#online .icon{width:20px}
+#roomDialog{padding:22px}
+#roomDialog .bar{gap:10px}
+#roomDialog h2{font-size:25px}
+#roomDialog p{font-size:14px;line-height:1.45}
+#roomDialog button{font-size:15px}
+#roomDialog button.primary{font-size:18px;margin:10px 0 5px;min-height:48px}
+#roomArt{display:flex;align-items:flex-end;justify-content:center;padding:12px 0 4px;background:radial-gradient(ellipse at 50% 85%,#e2f2de 0 49%,transparent 50%) center bottom/100% 32% no-repeat}
+#roomArt svg{width:18%;transform:rotate(-8deg)}
+#roomArt svg:nth-child(even){transform:rotate(8deg)}
+#roomArt svg:nth-child(2),#roomArt svg:nth-child(3){width:22%}
+#roomIntro{text-align:center;text-wrap:pretty}
+#joinForm{border-top:1px solid var(--line);margin-top:17px}
+#joinForm label{margin:14px 0 7px}
+#joinForm input,#inviteFallback{box-sizing:border-box;color:var(--ink);font:inherit;min-width:0;border:1.5px solid var(--ink);border-radius:12px;width:100%;background:white;padding:11px}
+#joinForm input{flex:1;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:17px}
+#joinForm input::placeholder{font-weight:500;letter-spacing:0;text-transform:none}
+#inviteBar{display:flex;gap:9px;margin-bottom:10px}
+#inviteBar button{flex:1}
+#joinRoom{background:#197358;color:white;min-height:45px;padding:0 18px}
+#roomCode{display:block;letter-spacing:.16em;font-size:clamp(22px,6vw,30px);font-weight:900;margin:3px 0}
+#inviteBlock{margin:14px 0 10px;padding:13px 10px 10px;border:1.5px dashed #78a990;border-radius:16px;background:#e6f4e8;text-align:center}
+#roomDialog .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:#376a55}
+#roomDialog #roomNote{font-size:13px;font-weight:650;color:#3c5f53;text-align:center;margin:12px 0 0}
+#roomDialog #netError{font-weight:650;color:#9c3228;margin:12px 0 0}
+#roster{display:grid;gap:5px;margin:7px 0}
+#roster .score{background:var(--bg);min-height:38px;padding:3px 10px}
+#roster .score small{text-transform:none;letter-spacing:0;font-size:13px;display:block}
+#roomDialog #leaveRoom{width:100%;color:#92372e;margin-top:7px}
+#roomDialog #leaveRoom:hover{background:#fbeae3}
+#roomDialog .close{font-size:26px}
+#roomDialog #joinForm .bar{align-items:stretch}
+#roomDialog.invited #joinForm{border:0;margin-top:5px}
+#roomDialog.invited #joinForm label{margin-top:6px}
+#roomDialog #inviteFallback{font-size:16px;margin-bottom:8px}
+#roomDialog #netStatus{text-align:center;font-weight:650;margin:14px 0 10px}
+#roomDialog #netStatus:empty{display:none}
+#roomDialog button:disabled{opacity:.76}
+body.connected #online:before{content:"";width:8px;height:8px;background:#a9f895;border-radius:50%}
+body.connected #online svg{display:none}
+body.connected #newGame{display:none}
+body.connected #players small{display:block}
+@media(max-width:860px){#online{font-size:13px;padding:0 10px;min-height:36px;border-radius:18px;gap:5px}#online .icon{width:17px}}
+@media(max-width:520px){#online .icon{display:none}#online{padding:0 9px;font-size:12px}h1{font-size:clamp(16px,4.75vw,24px)}.brand{gap:2px}.logo{width:34px}.actions{gap:5px}}
+@media(max-width:375px){.actions{gap:4px}.actions .round,.actions .outline{width:30px;min-height:30px}#online{font-size:12px;padding:0 7px;min-height:32px}.logo{width:28px}#roomDialog{padding:16px}.score b span{display:none}}
+@media(max-width:350px){.brand .logo{display:none}.legend{gap:9px}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -109,6 +158,7 @@ aside{gap:11px;padding:0}.card{padding:12px;border-radius:18px;box-shadow:0 3px 
 </svg>
 <h1>Pythons <span>&amp;</span> Ladders</h1></div>
 <div class="actions">
+<button id="online" aria-label="Play online" title="Play online"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 6 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6m2 2q4 1 4 6"/></svg><b id="onlineLabel">Online</b></button>
 <button class="round" id="sound" aria-label="Sound" aria-pressed="false" title="Toggle sound"></button>
 <button id="how" class="outline" aria-label="How to play" title="How to play"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v.1"/></svg><span>How to play</span></button>
 <button id="newGame" class="outline" aria-label="New game" title="New game"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span>New game</span></button>
@@ -137,11 +187,46 @@ aside{gap:11px;padding:0}.card{padding:12px;border-radius:18px;box-shadow:0 3px 
 </aside>
 </main>
 </div>
+<dialog id="roomDialog" aria-labelledby="roomTitle">
+  <div class="bar"><h2 id="roomTitle">Play online</h2><button class="close" id="hideRoom" aria-label="Close">×</button></div>
+  <div id="roomHome">
+    <div id="roomArt" aria-hidden="true"></div>
+    <p id="roomIntro"></p>
+    <button class="primary" id="createRoom">Create room</button>
+    <form id="joinForm">
+      <label for="joinCode">Join with a room code</label>
+      <div class="bar">
+        <input id="joinCode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8 letters or digits" required>
+        <button class="outline" id="joinRoom">Join room</button>
+      </div>
+    </form>
+  </div>
+  <div id="roomInfo" hidden>
+    <div id="inviteBlock">
+      <div class="eyebrow">Room code</div>
+      <output id="roomCode"></output>
+    </div>
+    <div id="inviteBar">
+      <button id="copyLink" class="outline">Copy link</button>
+      <button id="shareLink" class="outline">Share invite</button>
+    </div>
+    <input id="inviteFallback" readonly hidden aria-label="Copy this invitation link">
+    <div class="eyebrow" id="playerCount"></div>
+    <div id="roster"></div>
+  </div>
+  <p id="netStatus" role="status"></p>
+  <p id="netError" role="alert" hidden></p>
+  <button id="beginOnline" class="primary" hidden>Start game</button>
+  <button id="returnBoard" class="primary" hidden>Back to board</button>
+  <button id="retryRoom" class="primary" hidden>Reconnect</button>
+  <p id="roomNote"></p>
+  <button id="leaveRoom" hidden>Leave room</button>
+</dialog>
 <dialog id="help"><div class="bar"><h2>How to play</h2><button class="close" aria-label="Close">×</button></div>
 <p>Start at 0. Take turns rolling the die and follow the numbered squares. Reach <b>exactly 100</b> to win. Roll too high and you stay put.</p>
 <p>Land on a <b>ladder base</b> to climb up or a <b>python’s head</b> to slide down. Tap a square to see where it leads.</p>
 <p><b>Stars</b> on 5, 12, 33, 58 and 89 trigger a surprise after your move. A 0 means roll again, a 1 skips the next player, and a 2 sends everyone else back five squares. Penalties stop at 0 and never trigger tiles.</p>
-<p>Share a screen with friends, play against the computer, or watch an automatic race. Choose <b>New game</b> to switch modes.</p>
+<p>Share a screen with friends, play against the computer, or watch an automatic race. Choose <b>New game</b> to switch modes.</p><p>On separate devices, tap <b>Online</b>. Create a room and send the invite to up to three friends. Once everyone joins, Red starts the game. Keep the host tab open. Tap <b>Room</b> to see the players or leave.</p>
 <button class="primary closeHelp">Got it</button></dialog>
 <dialog id="settings"><div class="bar"><h2>New game</h2><button class="close" aria-label="Close">×</button></div>
 <label for="kind">Play mode</label>
@@ -289,6 +374,7 @@ function display(){
     const tag=robot?(i===0?"You":"CPU"):i===who?(finished?"Won":"Turn"):"";
     return '<div class="score '+(who===i?"on":"")+'" style="--c:'+dark[i]+';--bg:'+pale[i]+'">'+pawn(i)+'<span class="who">'+names[i]+'</span><small>'+tag+'</small><b>'+p+'<span> / 100</span></b></div>';
   }).join("");
+  if(kind==="online") onlineDisplay();
   pieces();
 }
 function schedule(){
@@ -300,15 +386,19 @@ function schedule(){
 function reset(mode="local",n=2){
   epoch++;clearTimeout(timer);positions=Array(n).fill(0);who=0;turn=1;
   kind=mode;finished=paused=busy=false;
+  $("again").hidden=false;
   $("pieces").innerHTML=positions.map((p,i)=>'<div class="token" id="p'+i+'" hidden>'+pawn(i)+'</div>').join("");
   $("status").textContent=mode==="auto"?"The race is on. First to 100 wins!":mode==="cpu"?"You’re Red. Roll to race the computer.":"Red goes first. Roll to enter the board!";
   $("die").classList.remove("rolling");die(5);display();schedule();
 }
-async function roll(){
-  if(busy||finished||paused||document.querySelector("dialog[open]"))return;
+async function roll(eventData=null){
+  const online=kind==="online";
+  if(online && !eventData) return requestRoll();
+  if(!online && eventData) return;
+  if(busy||finished||paused||(!online && document.querySelector("dialog[open]")))return;
   clearTimeout(timer);
-  const id=epoch,player=who,first=positions[who],value=1+Math.floor(Math.random()*6);
-  const r=move(positions,who,value,()=>Math.floor(Math.random()*3));
+  const id=epoch,player=who,first=positions[who],value=eventData?.value ?? (1+Math.floor(Math.random()*6));
+  const r=move(positions,who,value,()=>eventData?.extra ?? Math.floor(Math.random()*3));
   busy=true;display();
   $("die").classList.add("rolling");blip(345);
   for(let t=0;t<5;t++){
@@ -352,6 +442,7 @@ async function roll(){
 }
 function placeAward(){return '<div style="width:88px;margin:0 auto 14px">'+trophy+'</div>'}
 $("roll").onclick=()=>{
+  if(kind==="online"){if(finished)rematch();else requestRoll();return}
   if(finished)reset(kind,positions.length);
   else if(isAuto()){paused=!paused;display();schedule()}
   else roll();
@@ -370,7 +461,7 @@ $("newGame").onclick=()=>{
   $("kind").value=kind;setupCount(positions.length);openModal("settings");
 };
 $("start").onclick=()=>{$("settings").close();reset($("kind").value,Number($("count").value))};
-$("again").onclick=()=>{$("celebrate").close();reset(kind,positions.length)};
+$("again").onclick=()=>{$("celebrate").close();if(kind==="online")rematch();else reset(kind,positions.length)};
 document.querySelectorAll("dialog").forEach(d=>{
   d.addEventListener("close",schedule);
   d.querySelectorAll(".close,.closeHelp,.closeWin").forEach(b=>b.onclick=()=>d.close());
@@ -388,6 +479,356 @@ $("map").onclick=e=>{
   const n=10*row+(row%2?10-col:col+1);
   $("status").textContent="Square "+n+" · "+(snakes[n]?"Python! Slide to "+snakes[n]+".":ladders[n]?"Ladder! Climb to "+ladders[n]+".":stars.includes(n)?"A special roll awaits.":n===100?"Finish here to win!":"A regular square.");
 };
-board();soundButton();reset();
+// The host owns the dice and turn counter. Guests can only ask to roll.
+const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const codePattern=/^[A-HJ-NP-Z2-9]{8}$/;
+const prefix="yx114-pyl-v1-";
+let room=null, peerLibrary=null;
+function randomID(size){
+  return Array.from(crypto.getRandomValues(new Uint8Array(size)),x=>alphabet[x%32]).join("");
+}
+function roomURL(code){
+  const u=new URL(location.href);
+  u.hash="room="+code;
+  return u.href;
+}
+function showRoom(){
+  if($("celebrate").open)$("celebrate").close();
+  if(!$("roomDialog").open)openModal("roomDialog");
+}
+function problem(message=""){
+  $("netError").textContent=message;
+  $("netError").hidden=!message;
+}
+function home(code=""){
+  $("roomDialog").classList.toggle("invited",!!code);
+  $("roomTitle").textContent=code?"You’re invited!":"Play online";
+  $("roomIntro").textContent=code?"Join your friends for a race to 100.":"Play with 2–4 people on separate devices. Create a room and send the link.";
+  $("roomNote").textContent="Only share rooms with friends. Online play uses PeerJS and connects browsers directly.";
+  $("roomHome").hidden=false;
+  $("createRoom").hidden=!!code;
+  $("joinCode").value=code;
+  $("netStatus").textContent="";
+  $("hideRoom").hidden=false;
+  for(const el of ["roomInfo","leaveRoom","beginOnline","returnBoard","retryRoom","inviteFallback"])$(el).hidden=true;
+  problem();showRoom();
+}
+function drawRoom(){
+  const r=room;
+  if(!r)return;
+  const waiting=!r.playing, ready=r.seats.length>=2 && r.seats.every(Boolean);
+  $("roomHome").hidden=true;
+  $("roomTitle").textContent=r.failed?"Connection lost":r.open?(waiting?"Waiting room":"Your room"):"Connecting…";
+  $("roomInfo").hidden=!r.open;
+  $("roomCode").textContent=r.code;
+  $("playerCount").textContent="Players · "+r.seats.filter(Boolean).length+" / "+(waiting?4:r.seats.length);
+  $("roster").innerHTML=r.seats.map((connected,i)=>
+    '<div class="score" style="--bg:'+pale[i]+';--c:'+dark[i]+'">'+pawn(i)+
+    '<span class="who">'+names[i]+(i===r.me?" · You":"")+'</span><small>'+
+    (!connected?"Offline":i===0?"Host":"Ready")+'</small></div>').join("");
+  $("beginOnline").hidden=!r.host||!r.open||!waiting;
+  $("beginOnline").disabled=!ready;
+  $("beginOnline").textContent=ready?"Start with "+r.seats.length+" players":"Waiting for friends…";
+  $("hideRoom").hidden=$("returnBoard").hidden=waiting||!r.open;
+  $("leaveRoom").hidden=false;
+  $("leaveRoom").textContent=r.failed?"Back to local play":!r.open?"Cancel":r.host?"Close room for everyone":"Leave room";
+  $("retryRoom").hidden=!r.failed||r.host||r.ended;
+  $("netStatus").textContent=r.failed?"":!r.open?(r.host?"Creating your room…":"Looking for the host…"):
+    !waiting?(!ready?"Game paused. An offline player can rejoin from their original tab.":"You’re "+names[r.me]+"."):
+    r.host?"Share the link or code. Start when everyone’s here.":"You’re "+names[r.me]+". Waiting for Red to start.";
+  $("roomNote").textContent=r.host?"Keep this tab open. Closing or reloading it ends the room.":"Keep this tab open. If you lose connection, reconnect here to keep your colour.";
+  $("shareLink").hidden=!navigator.share;
+  $("inviteBar").hidden=$("inviteBlock").hidden=!waiting;
+  if(!waiting)$("inviteFallback").hidden=true;
+  if(kind==="online")display();
+}
+function onlineDisplay(){
+  const r=room, mine=r.me===who, missing=!r.open||!r.seats.every(Boolean);
+  const locked=missing||r.pending||busy||r.locked;
+  $("mode").textContent="Online";
+  $("turnLabel").textContent=finished?names[who]+" wins!":missing?"Paused":mine?"Your turn":names[who]+"’s turn";
+  $("roll").disabled=finished?(!r.host||locked):(!mine||locked);
+  $("roll").textContent=missing?"Paused":finished?(r.host?"Play again":"Game over"):
+    locked?"Rolling…":mine?"Roll dice":"Waiting…";
+  $("hint").textContent=missing?"Open Room to check the connection":finished?(r.host?"Start another round":"Waiting for Red to play again"):
+    "You’re "+names[r.me]+(mine?" · Space to roll":"");
+  $("again").hidden=!r.host;
+  $("players").querySelectorAll("small").forEach((el,i)=>{
+    el.textContent=!r.seats[i]?"Away":i===r.me?"You":i===who?(finished?"Won":"Turn"):"";
+  });
+}
+function loadPeer(){
+  if(window.Peer)return Promise.resolve(window.Peer);
+  if(!peerLibrary)peerLibrary=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js";
+    script.onload=()=>window.Peer?resolve(window.Peer):reject();
+    script.onerror=()=>{peerLibrary=null;script.remove();reject()};
+    document.head.appendChild(script);
+  });
+  return peerLibrary;
+}
+function send(conn,message){
+  if(!conn?.open)return;
+  try{conn.send(message)}catch{conn.close()}
+}
+function broadcast(r,message){
+  for(const guest of r.guests)send(guest.conn,message);
+}
+function dispose(r){
+  clearTimeout(r.timeout);clearTimeout(r.ack);clearTimeout(r.reconnect);
+  if(r.peer)r.peer.destroy();
+}
+function leave(){
+  const r=room;
+  if(!r)return;
+  room=null;
+  if(r.host)broadcast(r,{type:"end"});
+  else send(r.conn,{type:"leave"});
+  setTimeout(()=>dispose(r),120);
+  document.body.classList.remove("connected");
+  $("onlineLabel").textContent="Online";
+  $("online").setAttribute("aria-label","Play online");
+  $("online").title="Play online";
+  if(location.hash.startsWith("#room="))history.replaceState(null,"",location.pathname+location.search);
+  $("roomDialog").close();
+  if(kind==="online")reset();
+  else schedule();
+}
+function fail(r,message,ended=false){
+  if(room!==r||r.failed)return;
+  r.failed=true;r.open=false;r.ended=ended;
+  dispose(r);
+  problem(message);drawRoom();showRoom();
+}
+function active(r){return room===r&&!r.failed}
+function onlineStart(r){
+  r.playing=true;
+  document.body.classList.add("connected");
+  $("onlineLabel").textContent="Room";
+  $("online").setAttribute("aria-label","Room details");
+  $("online").title="Room details";
+  if($("celebrate").open)$("celebrate").close();
+  $("roomDialog").close();
+  reset("online",r.seats.length);
+  $("status").textContent="You’re "+names[r.me]+". Red rolls first!";
+  drawRoom();
+}
+function snapshot(){
+  return {positions:positions.slice(),who,turn,finished,value:room.value,message:$("status").textContent};
+}
+function publish(r){
+  r.seats=[true,...r.guests.map(g=>!!g.conn)];
+  r.guests.forEach((g,i)=>send(g.conn,{
+    type:"state",me:i+1,seats:r.seats,game:r.game,board:r.board,locked:r.locked
+  }));
+  drawRoom();
+  if(r.playing&&!r.seats.every(Boolean))showRoom();
+}
+function begin(){
+  const r=room;
+  if(!r?.host||!r.open||r.seats.length<2||!r.seats.every(Boolean)||r.locked)return;
+  r.game++;r.value=5;
+  onlineStart(r);r.board=snapshot();publish(r);
+}
+function rematch(){
+  if(room?.host&&finished)begin();
+}
+function requestRoll(){
+  const r=room;
+  if(!r?.open||!r.playing||r.me!==who||busy||finished||r.pending||r.locked||
+      !r.seats.every(Boolean)||document.querySelector("dialog[open]"))return;
+  if(r.host)return hostRoll(r,0,r.game,turn);
+  r.pending=true;display();
+  send(r.conn,{type:"roll",game:r.game,turn});
+  r.ack=setTimeout(()=>fail(r,"The host didn’t respond. Check your connection and reconnect."),15000);
+}
+async function hostRoll(r,seat,game,number){
+  if(!r.open||!r.playing||game!==r.game||seat!==who||number!==turn||finished||busy||r.locked||
+      !r.seats.every(Boolean))return;
+  r.locked=true;
+  const event={type:"dice",game,turn,value:1+Math.floor(Math.random()*6),extra:Math.floor(Math.random()*3)};
+  r.value=event.value;
+  broadcast(r,event);
+  await roll(event);
+  if(!active(r))return;
+  r.locked=false;r.board=snapshot();publish(r);
+}
+function hostConnection(r,conn){
+  let guest=null;
+  const helloTimeout=setTimeout(()=>{if(!guest)conn.close()},12000);
+  function drop(){
+    clearTimeout(helloTimeout);
+    if(!active(r)||!guest||guest.conn!==conn)return;
+    guest.conn=null;
+    if(!r.playing)r.guests.splice(r.guests.indexOf(guest),1);
+    publish(r);
+  }
+  conn.on("error",drop);conn.on("close",drop);
+  conn.on("data",m=>{
+    if(!active(r)||!m||typeof m!=="object")return;
+    if(!guest){
+      if(m.type!=="hello"||typeof m.key!=="string"||!/^[A-HJ-NP-Z2-9]{24}$/.test(m.key))return;
+      clearTimeout(helloTimeout);
+      const prior=r.guests.find(g=>g.key===m.key);
+      if(!prior&&(r.playing||r.guests.length>=3)){
+        send(conn,{type:r.playing?"started":"full"});
+        setTimeout(()=>conn.close(),300);return;
+      }
+      guest=prior||{key:m.key};
+      if(!prior)r.guests.push(guest);
+      const previous=guest.conn;
+      guest.conn=conn;
+      if(previous)previous.close();
+      publish(r);return;
+    }
+    if(guest.conn!==conn)return;
+    if(m.type==="leave"){drop();conn.close()}
+    if(m.type==="roll")hostRoll(r,1+r.guests.indexOf(guest),m.game,m.turn);
+  });
+}
+function receive(r,m){
+  if(!active(r)||!m||typeof m!=="object")return;
+  if(m.type==="full")return fail(r,"This room already has four players.",true);
+  if(m.type==="started")return fail(r,"This race has started. Ask the host to make a new room.",true);
+  if(m.type==="end")return fail(r,"The host closed the room.",true);
+  if(m.type==="dice"&&r.playing&&m.game===r.game&&m.turn===turn&&
+     Number.isInteger(m.value)&&m.value>=1&&m.value<=6&&[0,1,2].includes(m.extra)){
+    clearTimeout(r.ack);r.pending=false;r.locked=true;
+    roll(m);return;
+  }
+  if(m.type!=="state"||!Array.isArray(m.seats)||m.seats.length<2||m.seats.length>4||
+     !Number.isInteger(m.me)||m.me<1||m.me>=m.seats.length||!Number.isSafeInteger(m.game))return;
+  const b=m.board;
+  if(m.game&&(!b||!Array.isArray(b.positions)||b.positions.length!==m.seats.length||
+    !b.positions.every(n=>Number.isInteger(n)&&n>=0&&n<=100)||
+    !Number.isInteger(b.who)||b.who<0||b.who>=m.seats.length||!Number.isSafeInteger(b.turn)||
+    !Number.isInteger(b.value)||b.value<1||b.value>6||typeof b.message!=="string"))return;
+  clearTimeout(r.timeout);clearTimeout(r.ack);
+  r.open=true;r.me=m.me;r.seats=m.seats;r.locked=!!m.locked;r.pending=false;
+  if(m.game){
+    const starting=!r.playing||m.game!==r.game;
+    if(starting){r.game=m.game;onlineStart(r)}
+    // An authoritative snapshot also catches up slower or backgrounded phones.
+    if(!r.locked||starting){
+      const newWin=b.finished&&!finished;
+      epoch++;busy=false;positions=b.positions.slice();who=b.who;turn=b.turn;finished=!!b.finished;
+      $("die").classList.remove("rolling");die(b.value);
+      positions.forEach((p,i)=>$("p"+i).style.transitionDuration="");
+      if(turn!==1||finished)$("status").textContent=b.message.slice(0,220);
+      if(newWin){
+        $("award").innerHTML=placeAward();
+        $("winner").textContent=names[who]+" wins!";
+        $("summary").textContent="Exactly 100 in "+turn+" total turns.";
+        if(!document.querySelector("dialog[open]"))$("celebrate").showModal();
+      }
+    }
+    if(!r.seats.every(Boolean))showRoom();
+  }
+  drawRoom();
+}
+async function connectRoom(host,code,key){
+  if(room&&!room.failed)return;
+  if(!host&&!codePattern.test(code))return problem("Enter the eight characters from the host’s room code.");
+  if(location.protocol==="file:")return problem("Open the game on GitHub Pages or a local web server to use online rooms.");
+  if(!window.RTCPeerConnection)return problem("Open this game in Safari, Chrome or Firefox to play online.");
+  if(!host&&!key){
+    key=randomID(24);
+    try{
+      const slot=prefix+code;
+      key=sessionStorage.getItem(slot)||key;
+      sessionStorage.setItem(slot,key);
+    }catch{/* The current tab can still reconnect without saved storage. */}
+  }
+  const r=room={host,code,key,me:0,seats:[true],guests:[],game:0,playing:false,board:null,locked:false};
+  problem();drawRoom();
+  $("copyLink").textContent="Copy link";
+  $("inviteFallback").hidden=true;
+  r.timeout=setTimeout(()=>fail(r,"Couldn’t connect. Check the code, keep the host tab open and try another network."),24000);
+  let PeerClass;
+  try{
+    PeerClass=await loadPeer();
+    if(!active(r))return;
+    r.peer=host?new PeerClass(prefix+code,{secure:true}):new PeerClass({secure:true});
+  }catch{return fail(r,"Couldn’t load online play. Check your connection and try again.")}
+  const peer=r.peer;
+  peer.on("error",err=>{
+    if(!active(r))return;
+    if(r.open&&err.type==="network")return;
+    if(r.open&&host&&["peer-unavailable","webrtc"].includes(err.type))return;
+    fail(r,err.type==="peer-unavailable"?"Room not found. Check the code and make sure Red is still online.":
+      err.type==="unavailable-id"?"That room code is taken. Create a new room.":
+      "Couldn’t connect to the room. Try another network or play on one screen.");
+  });
+  peer.on("disconnected",()=>{
+    if(!active(r))return;
+    r.reconnect=setTimeout(()=>{
+      if(active(r)&&peer.disconnected&&!peer.destroyed)peer.reconnect();
+    },1800);
+  });
+  peer.on("close",()=>fail(r,"The room connection closed."));
+  peer.on("connection",conn=>{
+    if(host&&active(r))hostConnection(r,conn);
+    else conn.close();
+  });
+  peer.on("open",()=>{
+    if(!active(r)||r.greeted)return;
+    r.greeted=true;
+    if(host){
+      clearTimeout(r.timeout);r.open=true;publish(r);return;
+    }
+    const conn=r.conn=peer.connect(prefix+code,{reliable:true,serialization:"json"});
+    if(!conn)return fail(r,"Couldn’t reach the host. Make sure the room is still open.");
+    conn.on("open",()=>send(conn,{type:"hello",key:r.key}));
+    conn.on("data",msg=>receive(r,msg));
+    conn.on("close",()=>fail(r,"Lost contact with Red. Reconnect if the host is still online."));
+    conn.on("error",()=>fail(r,"Connection interrupted. Try reconnecting."));
+  });
+}
+function initRooms(){
+  $("roomArt").innerHTML=names.map((_,i)=>pawn(i)).join("");
+  $("online").onclick=()=>room?showRoom():home();
+  $("roomDialog").addEventListener("close",()=>{
+    if(!room&&location.hash.startsWith("#room="))history.replaceState(null,"",location.pathname+location.search);
+  });
+  $("roomDialog").addEventListener("cancel",e=>{
+    if(room&&(!room.playing||!room.open))e.preventDefault();
+  });
+  $("returnBoard").onclick=()=>$("roomDialog").close();
+  $("createRoom").onclick=()=>connectRoom(true,randomID(8));
+  $("joinForm").onsubmit=e=>{
+    e.preventDefault();
+    connectRoom(false,$("joinCode").value.toUpperCase().replace(/[\s-]/g,""));
+  };
+  $("beginOnline").onclick=begin;
+  $("retryRoom").onclick=()=>connectRoom(false,room.code,room.key);
+  $("leaveRoom").onclick=()=>{
+    if(room.open&&room.playing&&!finished&&
+      !confirm(room.host?"End this game for everyone?":"Leave this game? The other players will pause until you reconnect."))return;
+    leave();
+  };
+  $("copyLink").onclick=async()=>{
+    const url=roomURL(room.code);
+    try{
+      await navigator.clipboard.writeText(url);
+      $("copyLink").textContent="Copied!";
+      setTimeout(()=>$("copyLink").textContent="Copy link",2000);
+    }catch{
+      const field=$("inviteFallback");field.hidden=false;field.value=url;field.focus();field.select();
+    }
+  };
+  $("shareLink").onclick=async()=>{
+    try{await navigator.share({title:"Pythons & Ladders",text:"Join my game! Room "+room.code,url:roomURL(room.code)})}
+    catch(e){if(e.name!=="AbortError")$("copyLink").click()}
+  };
+  const invite=()=>{
+    const code=new URLSearchParams(location.hash.slice(1)).get("room");
+    if(!room&&code&&codePattern.test(code))home(code);
+  };
+  window.addEventListener("hashchange",invite);
+  invite();
+}
+
+board();soundButton();reset();initRooms();
 </script>
 </body></html>
